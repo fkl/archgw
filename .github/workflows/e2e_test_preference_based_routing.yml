@@ -1,4 +1,7 @@
-name: e2e demo tests
+name: e2e demo preference based routing tests
+
+permissions:
+  contents: read
 
 on:
   push:
@@ -21,7 +24,7 @@ jobs:
 
       - name: build arch docker image
         run: |
-          docker build  -f arch/Dockerfile . -t katanemo/archgw -t katanemo/archgw:0.2.8
+          docker build  -f arch/Dockerfile . -t katanemo/archgw -t katanemo/archgw:0.3.13
 
       - name: install poetry
         run: |
@@ -49,6 +52,8 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          ARCH_API_KEY: ${{ secrets.ARCH_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           source venv/bin/activate
-          cd demos/shared/test_runner && sh run_demo_tests.sh
+          cd demos/shared/test_runner && sh run_demo_tests.sh use_cases/preference_based_routing

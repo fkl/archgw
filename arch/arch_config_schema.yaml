@@ -3,6 +3,11 @@ type: object
 properties:
   version:
     type: string
+    enum:
+      - v0.1
+      - v0.1.0
+      - 0.1-beta
+      - 0.2.0
   listeners:
     type: object
     additionalProperties: false
@@ -62,37 +67,55 @@ properties:
       properties:
         name:
           type: string
-        # provider field is deprecated, use provider_interface instead
-        provider:
-          type: string
-          enum:
-            - openai
-        provider_interface:
-          type: string
-          enum:
-            - openai
-            - mistral
         access_key:
           type: string
         model:
           type: string
         default:
           type: boolean
-        # endpoint field is deprecated, use base_url instead
-        endpoint:
-          type: string
         base_url:
           type: string
-        protocol:
-          type: string
-          enum:
-            - http
-            - https
         http_host:
           type: string
+        provider_interface:
+          type: string
+          enum:
+            - arch
+            - claude
+            - deepseek
+            - groq
+            - mistral
+            - openai
+            - gemini
+        routing_preferences:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              description:
+                type: string
+          additionalProperties: false
+          required:
+            - name
+            - description
       additionalProperties: false
       required:
-        - name
+        - model
+
+  model_aliases:
+    type: object
+    patternProperties:
+      "^.*$":
+        type: object
+        properties:
+          target:
+            type: string
+        additionalProperties: false
+        required:
+          - target
+
   overrides:
     type: object
     properties:
@@ -225,6 +248,14 @@ properties:
     enum:
       - llm
       - prompt
+  routing:
+    type: object
+    properties:
+      llm_provider:
+        type: string
+      model:
+        type: string
+      additionalProperties: false
   prompt_guards:
     type: object
     properties:

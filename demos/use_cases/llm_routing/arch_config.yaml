@@ -1,4 +1,4 @@
-version: "0.1-beta"
+version: v0.1.0
 
 listeners:
   egress_traffic:
@@ -8,33 +8,44 @@ listeners:
     timeout: 30s
 
 llm_providers:
-  - name: gpt-4o-mini
-    access_key: $OPENAI_API_KEY
-    provider_interface: openai
-    model: gpt-4o-mini
+
+  - access_key: $OPENAI_API_KEY
+    model: openai/gpt-4o-mini
+
+  - access_key: $OPENAI_API_KEY
+    model: openai/gpt-4.1
+
+  - access_key: $OPENAI_API_KEY
+    model: openai/gpt-4o
     default: true
 
-  - name: gpt-4o
-    access_key: $OPENAI_API_KEY
-    provider_interface: openai
-    model: gpt-4o
+  - access_key: $MISTRAL_API_KEY
+    model: mistral/ministral-3b-latest
 
-  - name: ministral-3b
-    access_key: $MISTRAL_API_KEY
-    provider_interface: mistral
-    model: ministral-3b-latest
+  - access_key: $ANTHROPIC_API_KEY
+    model: anthropic/claude-3-7-sonnet-latest
 
-  - name: deepseek
-    access_key: $DEEPSEEK_API_KEY
-    provider_interface: openai
-    model: deepseek-reasoner
-    base_url: https://api.deepseek.com/
+  - access_key: $ANTHROPIC_API_KEY
+    model: anthropic/claude-sonnet-4-0
 
-  - name: groq
-    access_key: $GROQ_API_KEY
+  - access_key: $DEEPSEEK_API_KEY
+    model: deepseek/deepseek-reasoner
+
+  - access_key: $GROQ_API_KEY
+    model: groq/llama-3.1-8b-instant
+
+  - access_key: $GEMINI_API_KEY
+    model: gemini/gemini-1.5-pro-latest
+
+  - model: xai/grok-4-latest
+    access_key: $GROK_API_KEY
+
+  - model: together_ai/openai/gpt-oss-20b
+    access_key: $TOGETHER_API_KEY
+
+  - model: custom/test-model
+    base_url: http://host.docker.internal:11223
     provider_interface: openai
-    model: llama-3.1-8b-instant
-    base_url: https://api.groq.com
 
 tracing:
   random_sampling: 100
